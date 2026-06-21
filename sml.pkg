@@ -1,0 +1,4 @@
+package github.com/sjqtentacles/sml-template
+require {
+  github.com/sjqtentacles/sml-html
+}
