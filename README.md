@@ -90,6 +90,33 @@ val render       : template -> value -> string
 val renderString : string -> value -> string
 ```
 
+## Example
+
+`make example` builds and runs [`examples/demo.sml`](examples/demo.sml), which
+renders variable interpolation, list sections, inverted sections, comments,
+and dotted-key lookup (output is byte-identical under MLton and Poly/ML):
+
+```
+=== sml-template demo ===
+
+-- variable interpolation (escaped vs raw) --
+Hello, Alice &amp; Bob! Raw: <b>bold</b>
+
+-- section: iterate over a list of maps --
+  - apples x3
+  - bread x1
+
+-- inverted section: render only when falsy/absent --
+Please log in.
+Welcome back, Carol!
+
+-- comments removed, dotted-key lookup --
+User: Dave (admin)
+
+-- renderString convenience --
+2 + 3 = 5
+```
+
 ## Testing
 
 ```
