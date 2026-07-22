@@ -1,5 +1,7 @@
 # sml-template
 
+[![CI](https://github.com/sjqtentacles/sml-template/actions/workflows/ci.yml/badge.svg)](https://github.com/sjqtentacles/sml-template/actions/workflows/ci.yml)
+
 A logic-light Mustache/Handlebars-style templating engine in pure Standard ML.
 Interpolated values are HTML-escaped by default; a triple-brace tag emits raw,
 unescaped output. Builds and tests on both **MLton** and **Poly/ML**.
