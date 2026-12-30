@@ -93,6 +93,21 @@ struct
                   rs "[{{^items}}none{{/items}}]"
                      (mapCtx [("items", List [Str "a"])]))
 
+      (* ---- Section: numbers ---- *)
+      val () = Harness.section "numbers"
+      fun num (name, expected, src, i) =
+        Harness.checkString name (expected, rs src (mapCtx [("n", Num i)]))
+      val () = num ("negative number, escaped", "-5", "{{n}}", ~5)
+      val () = num ("negative number, raw", "-5", "{{{n}}}", ~5)
+      val () = num ("minus one", "-1", "{{n}}", ~1)
+      val () = num ("zero", "0", "{{n}}", 0)
+      val () = num ("positive number", "42", "{{n}}", 42)
+      val () = num ("smallest 32-bit number", "-2147483648", "{{n}}", ~2147483648)
+      val () = Harness.checkString "{{.}} over numbers; a string keeps its ~"
+                 ("-5,0,~5,",
+                  rs "{{#l}}{{.}},{{/l}}"
+                     (mapCtx [("l", List [Num ~5, Num 0, Str "~5"])]))
+
       (* ---- Section: comments ---- *)
       val () = Harness.section "comments"
       val () = Harness.checkString "comment produces no output"
